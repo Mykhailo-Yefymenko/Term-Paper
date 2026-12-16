@@ -1,0 +1,32 @@
+{
+  "no_rule_message": "no rule allows this action",
+  "rules": [
+    
+    {
+      "resource": "task",
+      "operation": "read",
+      "role": "admin",
+      "description": "For tasks, a user with role admin can read a task only if it belongs to their own organization.",
+      "conditions": [
+        {
+          "field": "org_id",
+          "equals": "org_id",
+          "message": "task belongs to another organization"
+        }
+      ]
+    },
+    {
+      "resource": "task",
+      "operation": "read",
+      "role_not": "admin",
+      "description": "For tasks, a user who does not have role admin can read a task only if they own it.",
+      "conditions": [
+        {
+          "field": "owner_id",
+          "equals": "id",
+          "message": "task belongs to another user"
+        }
+      ]
+    }
+  ]
+}
