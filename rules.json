@@ -19,8 +19,13 @@
       "resource": "task",
       "operation": "read",
       "role_not": "admin",
-      "description": "For tasks, a user who does not have role admin can read a task only if they own it.",
+      "description": "For tasks, a user who does not have role admin can read a task only if it belongs to their own organization and they own it.",
       "conditions": [
+        {
+          "field": "org_id",
+          "equals": "org_id",
+          "message": "task belongs to another organization"
+        },
         {
           "field": "owner_id",
           "equals": "id",
