@@ -53,5 +53,12 @@ def test_unknown_resource_is_rejected(tmp_path):
 
 def test_missing_field_in_record_is_denied():
     user = {"id": 2, "org_id": 1, "role": "user"}
-    assert is_allowed("read", {"id": 5, "owner_id": 2}, user, "task") is True
-    assert is_allowed("read", {"id": 5}, user, "task") is False #if no owner_id, never allowed
+    assert is_allowed("read", {"id": 5, "org_id": 1, "owner_id": 2}, user, "task") is True
+    assert is_allowed("read", {"id": 5, "org_id": 1}, user, "task") is False #no owner_id: never allowed
+    assert is_allowed("read", {"id": 5, "owner_id": 2}, user, "task") is False #no org_id: never allowed
+
+
+def test_user_rule_checks_organization_even_if_owner_matches():
+    user = {"id": 2, "org_id": 1, "role": "user"}
+    foreign = {"id": 9, "org_id": 2, "owner_id": 2} #unclean data: owner id fits, organization does not
+    assert is_allowed("read", foreign, user, "task") is False
